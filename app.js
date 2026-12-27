@@ -95,7 +95,7 @@ function initAnimatedBackground() {
                 const dist = Math.sqrt(dx * dx + dy * dy);
                 if (dist < maxDist) {
                     const opacity = 1 - dist / maxDist;
-                    ctx.strokeStyle = `rgba(0, 240, 255, ${opacity * 0.22})`;
+                    ctx.strokeStyle = `rgba(0, 240, 255, ${opacity * 0.28})`;
                     ctx.lineWidth = 1;
                     ctx.beginPath();
                     ctx.moveTo(particles[a].x, particles[a].y);
