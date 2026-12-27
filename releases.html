@@ -148,10 +148,12 @@
 </head>
 <body>
 
-    <!-- Ambient Glowing Orbs -->
-    <div class="glow-orb orb-1"></div>
-    <div class="glow-orb orb-2"></div>
-    <div class="glow-orb orb-3"></div>
+    <!-- Continuous Animated Backgrounds -->
+    <canvas id="bg-canvas"></canvas>
+    <div class="cyber-grid"></div>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
 
     <!-- Navigation Bar -->
     <nav class="navbar" id="navbar">
@@ -241,7 +243,7 @@
                         <i class="fa-solid fa-download"></i> Download LANStream TV APK (v1.1)
                     </a>
                     <div class="checksum-bar">
-                        <span>SHA-256: <code class="checksum-code" id="tvSha">8f8829e98276059259ec4e17f22386656829e47074cf000d89b15914f95adec6</code></span>
+                        <span>SHA-256: <code class="checksum-code" id="tvSha">cf310af1e75a6a871eaf9afdd67ab9c01d12fe94bdcd88cf6626785b45fa7786</code></span>
                         <button class="btn-copy-hash" onclick="copyHash('tvSha', this)"><i class="fa-regular fa-copy"></i> Copy</button>
                     </div>
                 </div>
@@ -286,7 +288,6 @@
                         <li><strong>Direct Home Screen Exit:</strong> Aligned with official Google TV App Quality Guidelines—pressing Back from the disconnected start screen exits directly to the Android TV launcher without redundant exit popups.</li>
                         <li><strong>Per-Folder Focus Memory:</strong> Navigating up to parent directories or returning from the video player restores scroll position and automatically re-focuses the exact folder or media card you just left.</li>
                         <li><strong>Top Bar Focus Path:</strong> Pressing D-Pad UP from row 0 of both the 4-column Grid and List view cleanly transfers remote focus to the Top Bar controls without getting stuck.</li>
-                        <li><strong>Single-Press Player Back &amp; Teardown Safety:</strong> Pressing Back once while watching video cleanly exits the player back to the directory browser, eliminating native LibVLC lifecycle race conditions (<code>can't get VLCObject instance</code>) and remote bounce leaks.</li>
                     </ul>
                 </div>
 
@@ -446,5 +447,6 @@
             });
         }
     </script>
+    <script src="app.js"></script>
 </body>
 </html>
