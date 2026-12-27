@@ -20,11 +20,16 @@
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="assets/mobile_logo.png">
     
-    <link rel="stylesheet" href="styles.css?v=1.2.0">
+    <link rel="stylesheet" href="styles.css?v=1.2.1">
     <style>
         .release-hero {
-            padding: 140px 0 60px;
+            padding: 56px 0 40px;
             text-align: center;
+        }
+        @media (max-width: 768px) {
+            .release-hero {
+                padding: 36px 0 32px;
+            }
         }
         .release-card-featured {
             background: rgba(15, 23, 42, 0.75);
@@ -199,7 +204,7 @@
     </header>
 
     <!-- Main Content Container -->
-    <main class="container" style="max-width: 1040px; padding-bottom: 100px;">
+    <main class="container" style="max-width: 1040px; padding-bottom: 64px;">
 
         <!-- FEATURED LATEST RELEASE: v1.1 -->
         <article class="release-card-featured glass-panel">
@@ -447,6 +452,6 @@
             });
         }
     </script>
-    <script src="app.js?v=1.2.0"></script>
+    <script src="app.js?v=1.2.1"></script>
 </body>
 </html>
