@@ -312,40 +312,43 @@ header, section, main, footer {
     border-color: var(--cyan-accent);
 }
 
-/* Navigation Bar */
+/* Navigation Bar (livTvee Pill Capsule Header & Menu Style + LANStream Colors) */
 .navbar {
     position: sticky;
     top: 0;
     left: 0;
     width: 100%;
     z-index: 1000;
-    background: rgba(7, 9, 14, 0.75);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--border-color);
+    background: rgba(7, 9, 14, 0.82);
+    backdrop-filter: saturate(140%) blur(14px);
+    -webkit-backdrop-filter: saturate(140%) blur(14px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     transition: var(--transition-normal);
 }
 
 .nav-container {
     max-width: 1240px;
+    height: 72px;
     margin: 0 auto;
-    padding: 16px 24px;
+    padding: 0 24px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 16px;
 }
 
 .brand-logo {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     text-decoration: none;
     color: var(--text-primary);
+    flex-shrink: 0;
 }
 
 .brand-logo-img {
-    width: 28px;
-    height: 28px;
+    width: 30px;
+    height: 30px;
     border-radius: 7px;
     object-fit: contain;
     box-shadow: 0 0 10px var(--cyan-glow);
@@ -388,9 +391,10 @@ header, section, main, footer {
 }
 
 .logo-text {
-    font-size: 1.35rem;
-    font-weight: 800;
-    letter-spacing: -0.5px;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
 }
 
 .logo-text span {
@@ -400,59 +404,107 @@ header, section, main, footer {
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 28px;
+    gap: 2px;
+    padding: 4px;
+    border-radius: 999px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
     list-style: none;
 }
 
 .nav-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 14px;
+    border-radius: 999px;
     text-decoration: none;
     color: var(--text-secondary);
-    font-size: 0.92rem;
+    font-size: 13.5px;
     font-weight: 500;
-    transition: var(--transition-fast);
+    white-space: nowrap;
+    transition: color 0.2s, background-color 0.2s;
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-links a.active {
     color: var(--cyan-accent);
+    background: rgba(0, 229, 255, 0.08);
 }
 
 .nav-actions {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 8px;
+    flex-shrink: 0;
 }
 
 .mobile-toggle {
     display: none;
-    background: transparent;
-    border: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
     color: var(--text-primary);
-    font-size: 1.3rem;
+    font-size: 1.1rem;
     cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-@media (max-width: 860px) {
+.mobile-toggle:hover {
+    background: var(--bg-card-hover);
+    transform: translateY(-1px);
+}
+
+@media (max-width: 1180px) {
+    .nav-links a {
+        padding: 0 10px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 980px) {
     .nav-links {
+        display: none;
         position: fixed;
-        top: 70px;
-        left: 0;
+        inset: 72px 0 0;
         width: 100%;
-        background: rgba(10, 14, 23, 0.96);
-        backdrop-filter: blur(25px);
+        border-radius: 0;
+        border: none;
+        background: rgba(7, 9, 14, 0.96);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
         flex-direction: column;
-        padding: 30px 20px;
-        gap: 20px;
-        border-bottom: 1px solid var(--border-color);
-        transform: translateY(-150%);
-        transition: var(--transition-normal);
+        align-items: stretch;
+        padding: 24px;
+        gap: 0;
+        overflow-y: auto;
+        z-index: 999;
     }
 
     .nav-links.open {
-        transform: translateY(0);
+        display: flex;
+    }
+
+    .nav-links a {
+        min-height: 54px;
+        padding: 0 8px;
+        border-radius: 0;
+        border-bottom: 1px solid var(--border-color);
+        font-family: var(--font-display);
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+    }
+
+    .nav-links a:hover {
+        background: transparent;
     }
 
     .mobile-toggle {
-        display: block;
+        display: inline-grid;
     }
 }
 
