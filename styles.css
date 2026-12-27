@@ -58,38 +58,84 @@ body {
     min-height: 100vh;
 }
 
-/* Ambient Glowing Background Orbs */
-.glow-orb {
+/* Continuous Animated Backgrounds */
+#bg-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.cyber-grid {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    background-image:
+        linear-gradient(rgba(0, 240, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.04) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+    animation: gridDrift 20s linear infinite;
+}
+
+@keyframes gridDrift {
+    0% { background-position: 0 0; }
+    100% { background-position: 50px 50px; }
+}
+
+.bg-orb {
     position: fixed;
     border-radius: 50%;
-    filter: blur(140px);
-    pointer-events: none;
+    filter: blur(110px);
+    opacity: 0.28;
     z-index: 0;
-    opacity: 0.45;
+    pointer-events: none;
+    animation: orbFloat 14s ease-in-out infinite alternate;
 }
 
 .orb-1 {
-    width: 650px;
-    height: 650px;
-    background: radial-gradient(circle, rgba(0, 229, 255, 0.25) 0%, transparent 70%);
-    top: -150px;
-    left: -150px;
+    width: 420px;
+    height: 420px;
+    background: #00f0ff;
+    top: -100px;
+    left: -100px;
 }
 
 .orb-2 {
-    width: 750px;
-    height: 750px;
-    background: radial-gradient(circle, rgba(140, 82, 255, 0.2) 0%, transparent 70%);
-    top: 35%;
-    right: -200px;
+    width: 480px;
+    height: 480px;
+    background: #a855f7;
+    bottom: -120px;
+    right: -120px;
+    animation-delay: -5s;
 }
 
 .orb-3 {
-    width: 550px;
-    height: 550px;
-    background: radial-gradient(circle, rgba(61, 90, 254, 0.2) 0%, transparent 70%);
-    bottom: -100px;
-    left: 15%;
+    width: 300px;
+    height: 300px;
+    background: #00ff9d;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.14;
+    animation-delay: -8s;
+}
+
+@keyframes orbFloat {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(40px, -30px) scale(1.08); }
+    100% { transform: translate(-30px, 40px) scale(0.95); }
+}
+
+header, section, main, footer {
+    position: relative;
+    z-index: 1;
 }
 
 /* Container & Grid Utilities */
