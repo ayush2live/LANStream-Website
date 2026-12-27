@@ -77,8 +77,8 @@ body {
     height: 100%;
     z-index: 0;
     background-image:
-        linear-gradient(rgba(0, 240, 255, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 240, 255, 0.04) 1px, transparent 1px);
+        linear-gradient(rgba(0, 240, 255, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.055) 1px, transparent 1px);
     background-size: 50px 50px;
     pointer-events: none;
     animation: gridDrift 20s linear infinite;
@@ -210,7 +210,7 @@ header, section, main, footer {
 }
 
 .section {
-    padding: 90px 0;
+    padding: 68px 0;
     position: relative;
     z-index: 1;
 }
@@ -442,9 +442,15 @@ header, section, main, footer {
 
 /* Hero Section */
 .hero {
-    padding: 100px 0 60px;
+    padding: 48px 0 48px;
     position: relative;
     z-index: 1;
+}
+
+@media (max-width: 768px) {
+    .hero {
+        padding: 36px 0 40px;
+    }
 }
 
 .hero-container {
